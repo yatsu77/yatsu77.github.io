@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atsuhiro "Hiro" Yaginuma</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script
+        src="https://kit.fontawesome.com/3697d8c26f.js"
+        crossorigin="anonymous">
+    </script>
+</head>
+
+<body>
+
+<!-- --------navigation bar---------- -->
+
+<nav>
+    <ul>
+        <li><a href="#header">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="Yaginuma_CV.pdf" target="_blank">CV</a></li>
+        <li><a href="publication.html">Publication</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <i class="fa-regular fa-moon" id="moon-icon"></i>
+        <i class="fa-regular fa-sun" id="sun-icon"></i>
+    </div>
+</nav>
+
+
+<!-- --------header---------- -->
+
+<div id="header">
+    <div class="container">
+
+        <div class="header-text">
+
+            <h1>Atsuhiro "Hiro" Yaginuma</h1>
+
+            <p>
+                First-Year PhD Student<br>
+                Department of Physics & Astronomy<br>
+                Michigan State University
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- --------about---------- -->
+
+<div id="about">
+    <div class="container">
+
+        <div class="row">
+
+            <div class="about-col-1">
+
+                <img
+                    src="MyPhoto.png"
+                    alt="Atsuhiro Yaginuma">
+
+            </div>
+
+            <div class="about-col-2">
+
+                <h1 class="sub-title">About Me</h1>
+
+                <p>
+                    I am a first-year PhD student in the Department of Physics
+                    and Astronomy at Michigan State University.
+                </p>
+
+                <p>
+                    My research interests include planetary science,
+                    small bodies, interstellar objects, cometary activity,
+                    and orbital dynamics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- --------contents---------- -->
+
+<div id="contents">
+    <div class="container">
+
+        <h1 class="sub-title">Contents</h1>
+
+        <div class="contents-list">
+
+            <div>
+
+                <i class="fa-regular fa-file"></i>
+
+                <h2>CV</h2>
+
+                <p>
+                    You can find my curriculum vitae here.
+                </p>
+
+                <a
+                    href="Yaginuma_CV.pdf"
+                    target="_blank"
+                    class="btn btn2">
+                    View CV
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-regular fa-newspaper"></i>
+
+                <h2>Publications</h2>
+
+                <p>
+                    You can find my publications here.
+                </p>
+
+                <a
+                    href="publication.html"
+                    class="btn btn2">
+                    View Publications
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <i class="fa-solid fa-shuttle-space"></i>
+
+                <h2>Research</h2>
+
+                <p>
+                    You can find information about my research here.
+                </p>
+
+                <a
+                    href="research.html"
+                    class="btn btn2">
+                    View Research
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- --------contact---------- -->
+
+<div id="contact">
+    <div class="container">
+
+        <div class="contact-left">
+
+            <h1 class="sub-title">Contact Me</h1>
+
+            <p>
+                <i class="fa-regular fa-envelope"></i>
+                yaginuma@msu.edu
+            </p>
+
+            <div class="social-icons">
+
+                <a
+                    href="https://orcid.org/0009-0001-9538-1971"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="ORCID">
+
+                    <i class="fa-brands fa-orcid"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- --------light/dark mode---------- -->
+
+<script>
+    const body = document.body;
+    const sunIcon = document.getElementById("sun-icon");
+    const moonIcon = document.getElementById("moon-icon");
+
+    function updateThemeIcon() {
+
+        if (body.classList.contains("dark-mode")) {
+
+            sunIcon.style.display = "inline-block";
+            moonIcon.style.display = "none";
+
+        } else {
+
+            sunIcon.style.display = "none";
+            moonIcon.style.display = "inline-block";
+
+        }
+    }
+
+    function toggleTheme() {
+
+        body.classList.toggle("dark-mode");
+
+        if (body.classList.contains("dark-mode")) {
+
+            localStorage.setItem("theme", "dark");
+
+        } else {
+
+            localStorage.setItem("theme", "light");
+
+        }
+
+        updateThemeIcon();
+    }
+
+    if (localStorage.getItem("theme") === "dark") {
+
+        body.classList.add("dark-mode");
+
+    }
+
+    updateThemeIcon();
+</script>
+
+</body>
+</html>
